@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Windows;
+using System.Windows.Input;
 using Microsoft.Web.WebView2.Core;
 using SwiftCraftLauncher2.Services;
 
@@ -15,8 +16,23 @@ public partial class MsLoginWindow : Window
     public MsLoginWindow()
     {
         InitializeComponent();
+        MouseLeftButtonDown += (_, e) =>
+        {
+            if (e.LeftButton == MouseButtonState.Pressed)
+            {
+                DragMove();
+            }
+        };
         Loaded += OnLoaded;
         Closed += (_, _) => Browser.Dispose();
+    }
+
+    private void Dialog_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Escape)
+        {
+            Cancel_Click(sender, e);
+        }
     }
 
     private async void OnLoaded(object sender, RoutedEventArgs e)

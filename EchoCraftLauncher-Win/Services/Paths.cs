@@ -15,6 +15,8 @@ public sealed class Paths
     public string LogConfigs => Path.Combine(Assets, "log_configs");
     public string Instances => Path.Combine(Root, "instances");
     public string Logs => Path.Combine(Root, "logs");
+    public string SkinsDir => Path.Combine(Root, "skins");
+    public string CurrentSkinFile => Path.Combine(SkinsDir, "current.png");
     public string ConfigFile => Path.Combine(Root, "config.json");
     public string ManifestFile => Path.Combine(Root, "version_manifest.json");
 
@@ -29,6 +31,7 @@ public sealed class Paths
         Directory.CreateDirectory(Objects);
         Directory.CreateDirectory(Instances);
         Directory.CreateDirectory(Logs);
+        Directory.CreateDirectory(SkinsDir);
     }
 
     public static string DefaultRoot()
@@ -101,6 +104,12 @@ public sealed class LauncherConfig
 
     /// <summary>模组详情里的英文介绍是否自动翻译成中文（默认关闭，需在设置里主动开启）。</summary>
     public bool TranslateMods { get; set; }
+
+    /// <summary>当前皮肤来源："" 无皮肤 / local 本地导入 / msa 正版拉取 / default 内置默认皮肤。</summary>
+    public string SkinSource { get; set; } = "";
+
+    /// <summary>内置默认皮肤标识：steve / alex。</summary>
+    public string DefaultSkin { get; set; } = "steve";
 
     public static LauncherConfig Load(string file)
     {

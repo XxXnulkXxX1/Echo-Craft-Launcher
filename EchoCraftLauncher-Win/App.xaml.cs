@@ -1,3 +1,4 @@
+using System.IO;
 using System.Windows;
 using System.Windows.Threading;
 using SwiftCraftLauncher2.Services;
@@ -25,8 +26,18 @@ public partial class App : Application
 
     private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
-        Core?.LogLine("出现未处理异常：" + e.Exception.Message);
-        Dialogs.AppDialog.Alert(e.Exception.Message, "出现了未处理的异常", true);
+        var ex = e.Exception;
+        Core?.LogLine("出现未处理异常：" + ex.Message);
+        try
+        {
+            // 完整堆栈写到数据目录下的 crash.txt，便于事后排查；弹窗只显示简短信息
+            File.WriteAllText(Path.Combine(Core!.Paths.Root, "crash.txt"), ex.ToString());
+        }
+        catch
+        {
+            // 写崩溃日志失败不阻断弹窗
+        }
+        Dialogs.AppDialog.Alert(ex.Message, "出现了未处理的异常", true);
         e.Handled = true;
     }
 }

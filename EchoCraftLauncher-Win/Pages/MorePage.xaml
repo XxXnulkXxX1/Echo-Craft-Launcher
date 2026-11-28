@@ -21,7 +21,7 @@
                     <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
                         <TextBlock Text="Echo Craft Launcher" Foreground="{DynamicResource TextBrush}"
                                    FontSize="16" FontWeight="SemiBold" />
-                        <TextBlock Text="版本 1.0.0 · Windows 版" Style="{StaticResource SubLabel}" />
+                        <TextBlock Text="版本 1.1.0 · Windows 版" Style="{StaticResource SubLabel}" />
                     </StackPanel>
                 </StackPanel>
 

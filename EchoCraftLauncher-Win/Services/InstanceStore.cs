@@ -42,7 +42,10 @@ public static class InstanceStore
             {
                 try
                 {
-                    info = JsonSerializer.Deserialize<InstanceInfo>(File.ReadAllText(meta));
+                    // Save() 写出的是 camelCase（versionId / loader），这里必须忽略大小写匹配，
+                    // 否则字段绑定不上，VersionId 会被兜底成实例目录名，启动时按名字找版本清单而崩溃。
+                    var readOpts = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+                    info = JsonSerializer.Deserialize<InstanceInfo>(File.ReadAllText(meta), readOpts);
                 }
                 catch (JsonException)
                 {

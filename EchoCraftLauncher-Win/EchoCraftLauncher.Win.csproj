@@ -19,6 +19,7 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Assets\Logo.png" />
+    <Resource Include="Assets\DefaultSkins\*.png" />
   </ItemGroup>
 </Project>
 

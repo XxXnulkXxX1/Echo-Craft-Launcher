@@ -15,18 +15,18 @@ namespace EchoCraftSetup;
 /// 轻量网络安装器（目标框架 .NET Framework 4.8，Win10/11 自带，朋友双击即可打开）。
 /// 自身只有几百 KB，安装时再按需拉取：
 ///   1) .NET 10 桌面运行时（本机缺失时，征得同意后自动下载安装）
-///   2) EchoCraftLauncher-1.0.0.zip（约 3 MB 的完整程序包）
+///   2) EchoCraftLauncher-1.1.0.zip（约 3 MB 的完整程序包）
 /// 然后解压、创建快捷方式。若同目录存在离线 zip，则完全不联网。
 /// </summary>
 internal sealed class SetupForm : Form
 {
     /// <summary>完整程序包的下载地址：走 jsDelivr CDN 读取本仓库 dist 目录（国内速度比 raw 好）。</summary>
     private const string PackageUrl =
-        "https://cdn.jsdelivr.net/gh/XxXnulkXxX1/Echo-Craft-Launcher@main/dist/EchoCraftLauncher-1.0.0.zip";
+        "https://cdn.jsdelivr.net/gh/XxXnulkXxX1/Echo-Craft-Launcher@main/dist/EchoCraftLauncher-1.1.0.zip";
 
     /// <summary>备用地址：仓库 raw 直链，CDN 不可用时回退。</summary>
     private const string PackageUrlBackup =
-        "https://raw.githubusercontent.com/XxXnulkXxX1/Echo-Craft-Launcher/main/dist/EchoCraftLauncher-1.0.0.zip";
+        "https://raw.githubusercontent.com/XxXnulkXxX1/Echo-Craft-Launcher/main/dist/EchoCraftLauncher-1.1.0.zip";
 
     /// <summary>.NET 10 桌面运行时（x64）官方安装器地址。</summary>
     private const string DotNetRuntimeUrl = "https://aka.ms/dotnet/10.0/windowsdesktop-runtime-win-x64.exe";
@@ -34,7 +34,7 @@ internal sealed class SetupForm : Form
     /// <summary>WebView2 Evergreen 引导安装器地址（仅在内嵌浏览器缺失时提示）。</summary>
     private const string WebView2Url = "https://go.microsoft.com/fwlink/p/?LinkId=2124703";
 
-    private const string LocalPackageName = "EchoCraftLauncher-1.0.0.zip";
+    private const string LocalPackageName = "EchoCraftLauncher-1.1.0.zip";
     private const string AppExeName = "EchoCraftLauncher.exe";
 
     private readonly TextBox _pathBox = new TextBox();
@@ -92,7 +92,7 @@ internal sealed class SetupForm : Form
         };
         var version = new Label
         {
-            Text = "v1.0.0",
+            Text = "v1.1.0",
             ForeColor = Color.FromArgb(154, 161, 169),
             AutoSize = true,
             Location = new Point(580, 26)
@@ -433,7 +433,7 @@ internal sealed class SetupForm : Form
         {
             await DownloadFileAsync(PackageUrl, temp, "下载安装包");
         }
-        catch (Exception ex)
+        catch
         {
             // CDN 被墙/超时就回退到仓库直链，直链也失败才向上抛
             _status.Text = "CDN 下载失败，改用备用地址…";

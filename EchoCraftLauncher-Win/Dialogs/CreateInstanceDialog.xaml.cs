@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using SwiftCraftLauncher2.Services;
 
 namespace SwiftCraftLauncher2.Dialogs;
@@ -13,7 +14,22 @@ public partial class CreateInstanceDialog : Window
     public CreateInstanceDialog()
     {
         InitializeComponent();
+        MouseLeftButtonDown += (_, e) =>
+        {
+            if (e.LeftButton == MouseButtonState.Pressed)
+            {
+                DragMove();
+            }
+        };
         Loaded += OnLoaded;
+    }
+
+    private void Dialog_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Escape)
+        {
+            Cancel_Click(sender, e);
+        }
     }
 
     private async void OnLoaded(object sender, RoutedEventArgs e)
@@ -36,6 +52,12 @@ public partial class CreateInstanceDialog : Window
 
     private void ApplyFilter()
     {
+        // InitializeComponent 期间，ReleaseOnly 的 IsChecked=True 会先触发 Filter_Changed，
+        // 此时 SearchBox / VersionList 还没被 XAML 赋值，直接访问会空引用
+        if (SearchBox is null || VersionList is null)
+        {
+            return;
+        }
         var keyword = SearchBox.Text.Trim();
         var releaseOnly = ReleaseOnly.IsChecked == true;
         var filtered = _all.Where(v =>

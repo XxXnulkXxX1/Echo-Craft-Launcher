@@ -121,7 +121,7 @@ public partial class DownloadPage : UserControl
 
     private void ApplyFilter()
     {
-        if (VersionList is null)
+        if (VersionList is null || SearchBox is null)
         {
             return;
         }

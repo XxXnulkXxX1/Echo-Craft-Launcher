@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using System.Windows;
+using System.Windows.Input;
 
 namespace SwiftCraftLauncher2.Dialogs;
 
@@ -16,11 +17,26 @@ public partial class PromptDialog : Window
         TitleText.Text = title;
         HintText.Text = hint;
         ValueBox.Text = initial;
+        MouseLeftButtonDown += (_, e) =>
+        {
+            if (e.LeftButton == MouseButtonState.Pressed)
+            {
+                DragMove();
+            }
+        };
         Loaded += (_, _) =>
         {
             ValueBox.Focus();
             ValueBox.SelectAll();
         };
+    }
+
+    private void Dialog_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Escape)
+        {
+            Cancel_Click(sender, e);
+        }
     }
 
     private void Ok_Click(object sender, RoutedEventArgs e)
@@ -37,4 +53,3 @@ public partial class PromptDialog : Window
 
     private void Cancel_Click(object sender, RoutedEventArgs e) => DialogResult = false;
 }
-

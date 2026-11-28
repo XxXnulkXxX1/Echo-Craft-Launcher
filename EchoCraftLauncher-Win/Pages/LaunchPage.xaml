@@ -52,19 +52,61 @@
             </Border>
 
             <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,12,0,0">
-                <StackPanel>
-                    <TextBlock Text="账号" Style="{StaticResource SubLabel}" />
-                    <TextBlock x:Name="AccountName" Text="未登录" Foreground="{DynamicResource TextBrush}"
-                               FontSize="16" FontWeight="SemiBold" Margin="0,8,0,2" TextTrimming="CharacterEllipsis" />
-                    <TextBlock x:Name="AccountKind" Text="离线模式" Style="{StaticResource SubLabel}" />
-                    <WrapPanel Margin="0,10,0,0">
-                        <Button Content="正版登录" Style="{StaticResource GhostButton}" Click="MsLogin_Click" />
-                        <Button Content="离线登录" Style="{StaticResource GhostButton}" Margin="8,0,0,0"
-                                Click="OfflineLogin_Click" />
-                        <Button Content="退出" Style="{StaticResource GhostButton}" Margin="8,6,0,0"
-                                Click="SignOut_Click" />
-                    </WrapPanel>
-                </StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- 皮肤头像：无皮肤时显示占位符 -->
+                    <Border Grid.Column="0" Width="72" Height="72" CornerRadius="14"
+                            Background="{DynamicResource Panel2Brush}" Margin="0,0,12,0">
+                        <Grid>
+                            <Image x:Name="SkinAvatar" Width="60" Height="60" Stretch="UniformToFill"
+                                   RenderOptions.BitmapScalingMode="NearestNeighbor" />
+                            <TextBlock x:Name="SkinAvatarPlaceholder" Text="?" Foreground="{DynamicResource SubTextBrush}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="24" />
+                        </Grid>
+                    </Border>
+
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="账号" Style="{StaticResource SubLabel}" />
+                        <TextBlock x:Name="AccountName" Text="未登录" Foreground="{DynamicResource TextBrush}"
+                                   FontSize="16" FontWeight="SemiBold" Margin="0,8,0,2" TextTrimming="CharacterEllipsis" />
+                        <TextBlock x:Name="AccountKind" Text="离线模式" Style="{StaticResource SubLabel}" />
+                        <WrapPanel Margin="0,10,0,0">
+                            <Button Content="正版登录" Style="{StaticResource GhostButton}" Click="MsLogin_Click" />
+                            <Button Content="离线登录" Style="{StaticResource GhostButton}" Margin="8,0,0,0"
+                                    Click="OfflineLogin_Click" />
+                            <Button Content="退出" Style="{StaticResource GhostButton}" Margin="8,6,0,0"
+                                    Click="SignOut_Click" />
+                            <Button Content="导入皮肤" Style="{StaticResource GhostButton}" Margin="8,6,0,0"
+                                    Click="ImportSkin_Click" />
+                            <Button x:Name="FetchMsaSkinButton" Content="获取正版皮肤" Style="{StaticResource GhostButton}"
+                                    Margin="8,6,0,0" IsEnabled="False" Click="FetchMsaSkin_Click" />
+                        </WrapPanel>
+
+                        <TextBlock Text="默认皮肤" Style="{StaticResource SubLabel}" Margin="0,12,0,4" />
+                        <WrapPanel x:Name="DefaultSkinPanel">
+                            <ToggleButton x:Name="SteveToggle" Tag="steve" Style="{StaticResource Chip}"
+                                          Click="DefaultSkin_Click" Margin="0,0,8,0" Padding="8,4">
+                                <StackPanel Orientation="Horizontal">
+                                    <Image Source="Assets/DefaultSkins/steve.png" Width="28" Height="28"
+                                           Margin="0,0,6,0" RenderOptions.BitmapScalingMode="NearestNeighbor" />
+                                    <TextBlock Text="Steve" />
+                                </StackPanel>
+                            </ToggleButton>
+                            <ToggleButton x:Name="AlexToggle" Tag="alex" Style="{StaticResource Chip}"
+                                          Click="DefaultSkin_Click" Padding="8,4">
+                                <StackPanel Orientation="Horizontal">
+                                    <Image Source="Assets/DefaultSkins/alex.png" Width="28" Height="28"
+                                           Margin="0,0,6,0" RenderOptions.BitmapScalingMode="NearestNeighbor" />
+                                    <TextBlock Text="Alex" />
+                                </StackPanel>
+                            </ToggleButton>
+                        </WrapPanel>
+                    </StackPanel>
+                </Grid>
             </Border>
         </Grid>
 

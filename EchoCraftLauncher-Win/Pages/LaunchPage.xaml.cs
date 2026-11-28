@@ -1,7 +1,12 @@
 using System.Collections.Concurrent;
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Threading;
+using Microsoft.Win32;
 using SwiftCraftLauncher2.Dialogs;
 using SwiftCraftLauncher2.Services;
 
@@ -36,6 +41,7 @@ public partial class LaunchPage : UserControl
         App.Core.RefreshInstances();
         SelectLastInstance();
         UpdateAccountPanel();
+        RefreshSkinAvatar();
         _ = RefreshJavaAsync();
     }
 
@@ -118,6 +124,7 @@ public partial class LaunchPage : UserControl
     private void UpdateAccountPanel()
     {
         var account = App.Core.Config.Account;
+        FetchMsaSkinButton.IsEnabled = account.IsMicrosoft;
         if (account.IsMicrosoft)
         {
             AccountName.Text = account.Name;
@@ -127,6 +134,103 @@ public partial class LaunchPage : UserControl
         var name = account.Name.Length > 0 ? account.Name : App.Core.Config.PlayerName;
         AccountName.Text = name.Length > 0 ? name : "未登录";
         AccountKind.Text = "离线模式（仅本地游戏）";
+    }
+
+    /// <summary>根据当前皮肤刷新头像；本地/正版皮肤优先，否则用内置默认皮肤。</summary>
+    private void RefreshSkinAvatar()
+    {
+        var cfg = App.Core.Config;
+        ImageSource? avatar = null;
+        if ((cfg.SkinSource == "local" || cfg.SkinSource == "msa")
+            && File.Exists(App.Core.Paths.CurrentSkinFile))
+        {
+            avatar = SkinService.LoadAvatar(App.Core.Paths.CurrentSkinFile);
+        }
+        if (avatar is null)
+        {
+            avatar = SkinService.LoadBundled(cfg.DefaultSkin);
+        }
+        SkinAvatar.Source = avatar;
+        SkinAvatarPlaceholder.Visibility = avatar is null ? Visibility.Visible : Visibility.Collapsed;
+        SteveToggle.IsChecked = cfg.DefaultSkin == "steve";
+        AlexToggle.IsChecked = cfg.DefaultSkin == "alex";
+    }
+
+    private void DefaultSkin_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not ToggleButton { Tag: string id })
+        {
+            return;
+        }
+        App.Core.Config.DefaultSkin = id;
+        App.Core.Config.SkinSource = "default";
+        SkinService.ClearSavedSkin();
+        App.Core.SaveConfig();
+        RefreshSkinAvatar();
+        PushLog($"[皮肤] 已切换默认皮肤：{id}");
+    }
+
+    private async void ImportSkin_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new OpenFileDialog
+        {
+            Title = "选择皮肤 PNG",
+            Filter = "皮肤图片 (*.png)|*.png",
+            CheckFileExists = true
+        };
+        if (dialog.ShowDialog(Window.GetWindow(this)) != true)
+        {
+            return;
+        }
+
+        try
+        {
+            var bytes = await File.ReadAllBytesAsync(dialog.FileName).ConfigureAwait(true);
+            await SkinService.SaveFromBytesAsync(bytes, "local").ConfigureAwait(true);
+            RefreshSkinAvatar();
+            PushLog("[皮肤] 已导入本地皮肤");
+        }
+        catch (Exception ex)
+        {
+            SwiftCraftLauncher2.Dialogs.AppDialog.Alert(ex.Message, "导入皮肤", true);
+        }
+    }
+
+    private async void FetchMsaSkin_Click(object sender, RoutedEventArgs e)
+    {
+        await FetchMsaSkinAsync(silent: false).ConfigureAwait(true);
+    }
+
+    /// <summary>登录成功后静默拉取正版皮肤，失败只写日志不弹窗。</summary>
+    private async Task FetchMsaSkinAsyncSilent() => await FetchMsaSkinAsync(silent: true).ConfigureAwait(false);
+
+    private async Task FetchMsaSkinAsync(bool silent)
+    {
+        var account = App.Core.Config.Account;
+        if (!account.IsMicrosoft)
+        {
+            if (!silent)
+            {
+                SwiftCraftLauncher2.Dialogs.AppDialog.Alert("请先登录微软正版账号，再获取正版皮肤。", "获取正版皮肤");
+            }
+            return;
+        }
+
+        try
+        {
+            PushLog("[皮肤] 正在拉取正版皮肤…");
+            await SkinService.FetchMicrosoftAsync(account).ConfigureAwait(true);
+            RefreshSkinAvatar();
+            PushLog("[皮肤] 已获取正版皮肤");
+        }
+        catch (Exception ex)
+        {
+            PushLog("[皮肤] " + ex.Message);
+            if (!silent)
+            {
+                SwiftCraftLauncher2.Dialogs.AppDialog.Alert(ex.Message, "获取正版皮肤", true);
+            }
+        }
     }
 
     private void PushLog(string line)
@@ -337,6 +441,8 @@ public partial class LaunchPage : UserControl
             App.Core.SaveConfig();
             UpdateAccountPanel();
             PushLog($"[账号] 已登录微软账号 {dialog.Account.Name}");
+            // 登录成功后自动拉取正版皮肤；失败不影响登录
+            _ = FetchMsaSkinAsyncSilent();
         }
     }
 
