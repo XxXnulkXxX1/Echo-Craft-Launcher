@@ -18,7 +18,8 @@
 
 ## 直接下载
 
-- 安装包：https://github.com/XxXnulkXxX1/Echo-Craft-Launcher/raw/main/dist/EchoCraftLauncher-Android-1.2.0.apk
+- 安装包（jsDelivr，国内较快）：https://cdn.jsdelivr.net/gh/XxXnulkXxX1/Echo-Craft-Launcher@main/dist/EchoCraftLauncher-Android-1.2.0.apk
+- 备用直链（GitHub raw）：https://github.com/XxXnulkXxX1/Echo-Craft-Launcher/raw/main/dist/EchoCraftLauncher-Android-1.2.0.apk
 - 源码目录：https://github.com/XxXnulkXxX1/Echo-Craft-Launcher/tree/main/EchoCraftLauncher-Android
 
 ## 安装步骤

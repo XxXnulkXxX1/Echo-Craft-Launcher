@@ -10,7 +10,7 @@
 
 没有电脑？安卓手机上也能用：[**手机版页面（MOBILE.md）**](MOBILE.md)
 
-- 安卓版 1.2.0 安装包：https://github.com/XxXnulkXxX1/Echo-Craft-Launcher/raw/main/dist/EchoCraftLauncher-Android-1.2.0.apk
+- 安卓版 1.2.0 安装包（jsDelivr）：https://cdn.jsdelivr.net/gh/XxXnulkXxX1/Echo-Craft-Launcher@main/dist/EchoCraftLauncher-Android-1.2.0.apk
 - 安卓源码：`EchoCraftLauncher-Android/`
 
 Windows 版的「更多」页里，版本号下面也有一行蓝色小字「没有电脑？点击这里用手机版」，
