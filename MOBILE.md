@@ -1,6 +1,6 @@
 # 📱 Echo Craft Launcher · 手机版
 
-没有电脑？手机也能开 Minecraft: Java Edition。
+想在手机上开一把 Minecraft: Java Edition？装这个。
 
 安卓版 **EchoCraft Launcher**（`com.echocraft.launcher`），和 Windows 版同一套产品思路：
 竖屏界面、微软正版登录、Modrinth 整合包、可拖拽旋转的 3D 皮肤预览。
@@ -48,3 +48,4 @@ EchoCraft 把这层做成可插拔的 `LaunchBridge`：没接后端时，装版�
 [Android 端 README](EchoCraftLauncher-Android/README.md) 第四节。
 
 本项目为 GPL-3.0，非官方项目，请支持正版 Minecraft。
+
