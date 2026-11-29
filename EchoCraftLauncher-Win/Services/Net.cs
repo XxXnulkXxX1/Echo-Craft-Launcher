@@ -258,9 +258,10 @@ public class LauncherException : Exception
 public static class AppInfo
 {
     public const string Name = "Echo Craft Launcher";
-    public const string Version = "1.1.1";
+    public const string Version = "1.1.2";
     public const string Developer = "XxXnulkXxX";
     public const string Id = "EchoCraftLauncher";
 }
+
 
 

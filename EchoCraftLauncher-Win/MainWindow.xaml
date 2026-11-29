@@ -40,7 +40,7 @@
                 </Image>
                 <TextBlock Text="Echo Craft Launcher" Foreground="{DynamicResource TextBrush}"
                            FontSize="14" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center" />
-                <TextBlock Text="1.1.1" Foreground="{DynamicResource SubTextBrush}" FontSize="11"
+                <TextBlock Text="1.1.2" Foreground="{DynamicResource SubTextBrush}" FontSize="11"
                            Margin="8,0,0,0" VerticalAlignment="Center" />
             </StackPanel>
 
@@ -165,5 +165,6 @@
         </Grid>
     </Grid>
 </Window>
+
 
 

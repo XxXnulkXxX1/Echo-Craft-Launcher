@@ -2,19 +2,9 @@
 
 一个独立实现的 Minecraft 第三方启动器：Windows 端为原生 C# / WPF 桌面程序，并附带一个体积很小、安装时按需拉取完整程序的网络安装器。
 
-- 版本：**1.1.1**
+- 版本：**1.1.2**
 - 开发者：XxXnulkXxX
 - 状态：非官方项目，基于 PCL2 的模块结构思路独立实现，不包含 PCL2 源码
-
-## 📱 手机版
-
-没有电脑？安卓手机上也能用：[**手机版页面（MOBILE.md）**](MOBILE.md)
-
-- 安卓版 1.2.0 安装包（jsDelivr）：https://cdn.jsdelivr.net/gh/XxXnulkXxX1/Echo-Craft-Launcher@main/dist/EchoCraftLauncher-Android-1.2.0.apk
-- 安卓源码：`EchoCraftLauncher-Android/`
-
-Windows 版的「更多」页里，版本号下面也有一行蓝色小字「没有电脑？点击这里用手机版」，
-点了直接打开上面这个手机版页面。
 
 ## 下载安装
 
@@ -23,6 +13,8 @@ Windows 版的「更多」页里，版本号下面也有一行蓝色小字「没
 - https://github.com/XxXnulkXxX1/Echo-Craft-Launcher/blob/main/dist/EchoCraftSetup.exe
 
 安装器默认把程序装到 `D:\EchoCraftLauncher\Program`，游戏数据统一放在 `D:\EchoCraftLauncher`，重装不会丢存档。
+
+<sub>手机上也想玩？[点这里打开手机版 →](MOBILE.md)</sub>
 
 ## 功能
 
