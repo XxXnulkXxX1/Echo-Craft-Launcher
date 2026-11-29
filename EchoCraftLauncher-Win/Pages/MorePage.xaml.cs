@@ -21,6 +21,13 @@ public partial class MorePage : UserControl
     private void OpenPcl_Click(object sender, RoutedEventArgs e) =>
         OpenUrl("https://github.com/Meloong-Git/PCL");
 
+    /// <summary>手机版入口：直奔仓库里的手机版页面（含安装包下载与安装说明）。</summary>
+    private const string MobilePageUrl =
+        "https://github.com/XxXnulkXxX1/Echo-Craft-Launcher/blob/main/MOBILE.md";
+
+    private void OpenMobile_Click(object sender, System.Windows.Input.MouseButtonEventArgs e) =>
+        OpenUrl(MobilePageUrl);
+
     private static void Open(string path)
     {
         try

@@ -2,9 +2,19 @@
 
 一个独立实现的 Minecraft 第三方启动器：Windows 端为原生 C# / WPF 桌面程序，并附带一个体积很小、安装时按需拉取完整程序的网络安装器。
 
-- 版本：**1.1.0**
+- 版本：**1.1.1**
 - 开发者：XxXnulkXxX
 - 状态：非官方项目，基于 PCL2 的模块结构思路独立实现，不包含 PCL2 源码
+
+## 📱 手机版
+
+没有电脑？安卓手机上也能用：[**手机版页面（MOBILE.md）**](MOBILE.md)
+
+- 安卓版 1.2.0 安装包：https://github.com/XxXnulkXxX1/Echo-Craft-Launcher/raw/main/dist/EchoCraftLauncher-Android-1.2.0.apk
+- 安卓源码：`EchoCraftLauncher-Android/`
+
+Windows 版的「更多」页里，版本号下面也有一行蓝色小字「没有电脑？点击这里用手机版」，
+点了直接打开上面这个手机版页面。
 
 ## 下载安装
 
@@ -35,8 +45,12 @@ EchoCraftLauncher-Win/       Windows 启动器（C# / WPF，net10.0-windows）
   Services/                  网络、版本解析、安装器、Java、启动、微软登录、Modrinth、翻译等
   Themes/Theme.xaml          配色与控件样式
   Assets/                    Logo 与 exe 图标
+EchoCraftLauncher-Android/   安卓启动器（Kotlin + Jetpack Compose，minSdk 26 / target 35）
+  app/src/main/java/         core / net / domain / ui 四层
 EchoCraftLauncher-Setup/     网络安装器（C# WinForms，net48，单文件约 140 KB）
-dist/                        分发件：网络安装器与完整程序包
+dist/                        分发件：网络安装器、完整程序包、安卓安装包
+docs/                        手机版下载二维码等
+MOBILE.md                    手机版页面（下载、安装步骤、功能说明）
 ```
 
 ## 构建

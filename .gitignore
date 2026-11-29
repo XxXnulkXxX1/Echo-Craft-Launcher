@@ -10,3 +10,13 @@ obj/
 # 分发包保留在 dist 目录（安装器的下载源，也是最终用户的下载入口）
 !dist/EchoCraftLauncher-1.0.0.zip
 !dist/EchoCraftSetup.exe
+
+# 安卓工程构建产物与本地配置
+EchoCraftLauncher-Android/build/
+EchoCraftLauncher-Android/app/build/
+EchoCraftLauncher-Android/.gradle/
+EchoCraftLauncher-Android/.kotlin/
+EchoCraftLauncher-Android/local.properties
+*.jks
+*.keystore
+keystore.properties

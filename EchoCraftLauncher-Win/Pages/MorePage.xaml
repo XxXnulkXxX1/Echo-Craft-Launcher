@@ -21,7 +21,15 @@
                     <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
                         <TextBlock Text="Echo Craft Launcher" Foreground="{DynamicResource TextBrush}"
                                    FontSize="16" FontWeight="SemiBold" />
-                        <TextBlock Text="版本 1.1.0 · Windows 版" Style="{StaticResource SubLabel}" />
+                        <TextBlock Text="版本 1.1.1 · Windows 版" Style="{StaticResource SubLabel}" />
+                        <!-- 手机版入口：一行蓝色小字，点了跳到手机版页面 -->
+                        <TextBlock Text="没有电脑？点击这里用手机版 →"
+                                   Style="{StaticResource SubLabel}"
+                                   Foreground="{DynamicResource AccentBrush}"
+                                   TextDecorations="Underline"
+                                   Cursor="Hand"
+                                   Margin="0,4,0,0"
+                                   MouseLeftButtonUp="OpenMobile_Click" />
                     </StackPanel>
                 </StackPanel>
 
